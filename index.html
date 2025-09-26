@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site da Banda TXT</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        background-color: #f4f4f9;
+      }
+
+      header img.banner {
+        width: 100%;
+        max-height: 400px;
+        object-fit: cover;
+      }
+
+      h1 {
+        background-color: #333;
+        color: white;
+        margin: 0;
+        padding: 15px;
+      }
+
+      #controls button {
+        margin: 5px;
+        padding: 10px;
+        font-size: 16px;
+      }
+
+      .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .gallery img {
+        width: 250px;
+        height: auto;
+        border-radius: 10px;
+      }
+
+      .info {
+        max-width: 800px;
+        margin: 20px auto;
+        text-align: justify;
+        padding: 15px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+    <script type="text/javascript" src="./index.js" defer=""></script>
+    <link rel="stylesheet" href="./index.css">
+  </head>
+
+  <body>
+
+    <header>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a8/Tomorrow_X_Together_at_a_Dior_event%2C_April_18%2C_2025.png" alt="Banda TXT em evento da Dior 2025" class="banner">
+      <h1>Tomorrow X Together (TXT)</h1>
+    </header>
+
+    <div id="controls">
+      <button onclick="zoomIn()">A+</button>
+      <button onclick="zoomOut()">A-</button>
+      <button onclick="resetZoom()">Resetar</button>
+    </div>
+
+    <div class="info">
+      <h2>Sobre a Banda</h2>
+      <p>Tomorrow X Together, conhecido como TXT, é um grupo sul-coreano formado pela Big Hit Entertainment (atual HYBE) em 2019. O grupo é composto por cinco membros: Soobin, Yeonjun, Beomgyu, Taehyun e Hueningkai. Eles são conhecidos por suas músicas com mensagens positivas, visuais criativos e conceitos inovadores que exploram a juventude, sonhos e amadurecimento.</p>
+    </div>
+
+    <h2>Galeria de Fotos</h2>
+    <div class="gallery">
+      <figure>
+        <img src="https://recreio.com.br/wp-content/uploads/k-pop/txt_capa_XZFW0mX.jpg" alt="TXT foto oficial">
+        <figcaption>Foto oficial do TXT</figcaption>
+      </figure>
+      <figure>
+        <img src="https://s2-extra.glbimg.com/mMhli5dCYOrRvLDIIcb5d0_1giQ=/0x0:1332x1600/888x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_1f551ea7087a47f39ead75f64041559a/internal_photos/bs/2023/p/J/l3JafPRuW3Com29oOWxw/whatsapp-image-2023-09-07-at-20.54.57.jpeg" alt="TXT com Anitta em colaboração musical">
+        <figcaption>A Anitta fez uma colaboração com o grupo sul-coreano de K-pop TXT (Tomorrow X Together) na música "Back for More". O single foi lançado em setembro de 2023.</figcaption>
+      </figure>
+      <figure>
+        <img src="https://preview.redd.it/txt-tomorrow-x-together-cancam-magazine-january-2025-v0-52iufm9xsj0e1.jpeg?auto=webp&amp;s=b0e6658a3d9832bb24237879d7b7211a78629247" alt="TXT capa da revista CanCam janeiro 2025">
+        <figcaption>Os cinco integrantes da banda de K-pop TXT (Tomorrow X Together) foram capa da edição de janeiro de 2025 da revista japonesa CanCam.</figcaption>
+      </figure>
+    </div>
+
+    <div class="info">
+      <h2>Carregue um arquivo TXT</h2>
+      <input type="file" id="fileInput" accept=".txt">
+      <pre id="fileContent"></pre>
+    </div>
+
+    <script>
+      let currentZoom = 1;
+
+      function zoomIn() {
+        currentZoom += 0.1;
+        document.body.style.zoom = currentZoom;
+      }
+
+      function zoomOut() {
+        currentZoom -= 0.1;
+        document.body.style.zoom = currentZoom;
+      }
+
+      function resetZoom() {
+        currentZoom = 1;
+        document.body.style.zoom = currentZoom;
+      }
+
+      document.getElementById('fileInput').addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            document.getElementById('fileContent').textContent = e.target.result;
+          };
+          reader.readAsText(file);
+        }
+      });
+    </script>
+
+
+
+  </body>
+
+</html>
